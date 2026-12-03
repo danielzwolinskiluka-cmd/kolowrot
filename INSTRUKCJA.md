@@ -190,7 +190,7 @@ Gotowe! 🎉
 | „Kody rodziny nie zostały jeszcze ustawione” | Nie zmieniłeś kodów w kroku 2.5 – zmień je poleceniem poniżej. |
 | „E-mail niepotwierdzony” | Wróć do kroku 3. |
 | Ktoś zapomniał hasła | Logujemy się loginem (bez e-maila), więc hasła nie da się odzyskać mailem. Ustaw nowe w Supabase → *SQL Editor* (polecenie poniżej). |
-| Ktoś zapomniał loginu | Login widać w aplikacji u innych osób? Nie – sprawdź w Supabase → *Authentication → Users*: login to część adresu przed `@kolowrot.invalid`. Każdy widzi swój login w *Więcej → Ustawienia*. |
+| Ktoś zapomniał loginu | Zalogowana osoba widzi swój login w *Więcej → Ustawienia*. Jeśli nie da się zalogować: Supabase → *Authentication → Users* – login to część adresu przed `@kolowrot.invalid`. |
 | Powiadomienia nie przychodzą | Więcej → Ustawienia → *Wyłącz* i *Włącz* ponownie. Sprawdź krok 5.5. Na iPhonie – tylko z ikonki na ekranie głównym. |
 | Supabase pisze, że projekt jest „paused” | Darmowy projekt usypia się po ok. tygodniu, gdy **nikt** go nie używa. Kliknij *Restore project* – dane zostają. |
 

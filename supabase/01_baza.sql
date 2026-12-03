@@ -317,6 +317,11 @@ grant select, insert, update, delete on
   public.info_items, public.shopping_items, public.messages, public.push_subscriptions, public.days_off
   to authenticated;
 
+-- Serwer (funkcja „powiadomienia”) ma pełny dostęp – też trzeba to nadać jawnie
+grant usage on schema public to service_role;
+grant all on all tables in schema public to service_role;
+grant execute on all functions in schema public to service_role;
+
 -- Tabele z prywatnymi kluczami – całkowicie zamknięte
 revoke all on public.family_settings, public.push_config from authenticated;
 

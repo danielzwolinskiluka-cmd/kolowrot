@@ -144,7 +144,8 @@ Co przychodzi w powiadomieniach:
 Wyślij wszystkim adres aplikacji (np. SMS-em) i odpowiedni kod rodziny. Każdy robi:
 
 1. Otwiera adres – **Android: w Chrome**, **iPhone: w Safari**.
-2. **Nowe konto** → e-mail + hasło (min. 6 znaków) → **Załóż konto**.
+2. **Nowe konto** → **login** (np. `babcia`, `tata`, `wujek`, `kuba` – bez e-maila!) + hasło (min. 6 znaków) → **Załóż konto**.
+   Login: 3–30 znaków, litery, cyfry, kropka, myślnik; wielkość liter i polskie znaki nie mają znaczenia.
 3. Wpisuje **jak go nazywać** (np. „Babcia”) i **kod rodziny** → **Dołącz**.
 4. **Dodaje aplikację do ekranu głównego**:
    - Android (Chrome): ⋮ → *Dodaj do ekranu głównego* / *Zainstaluj aplikację*
@@ -188,9 +189,19 @@ Gotowe! 🎉
 | „Nieprawidłowy kod rodziny” | Sprawdź kod (wielkość liter nie ma znaczenia, spacje tak). Kody zmienisz w SQL Editor poleceniem poniżej. |
 | „Kody rodziny nie zostały jeszcze ustawione” | Nie zmieniłeś kodów w kroku 2.5 – zmień je poleceniem poniżej. |
 | „E-mail niepotwierdzony” | Wróć do kroku 3. |
-| Ktoś zapomniał hasła | Supabase → *Authentication → Users* → przy tej osobie ⋯ → *Delete user*. Osoba zakłada konto od nowa (jej stare wpisy na czacie zostaną, ale bez podpisu). |
+| Ktoś zapomniał hasła | Logujemy się loginem (bez e-maila), więc hasła nie da się odzyskać mailem. Ustaw nowe w Supabase → *SQL Editor* (polecenie poniżej). |
+| Ktoś zapomniał loginu | Login widać w aplikacji u innych osób? Nie – sprawdź w Supabase → *Authentication → Users*: login to część adresu przed `@kolowrot.invalid`. Każdy widzi swój login w *Więcej → Ustawienia*. |
 | Powiadomienia nie przychodzą | Więcej → Ustawienia → *Wyłącz* i *Włącz* ponownie. Sprawdź krok 5.5. Na iPhonie – tylko z ikonki na ekranie głównym. |
 | Supabase pisze, że projekt jest „paused” | Darmowy projekt usypia się po ok. tygodniu, gdy **nikt** go nie używa. Kliknij *Restore project* – dane zostają. |
+
+**Nowe hasło dla kogoś, kto zapomniał** (SQL Editor → New query → wpisz login i nowe hasło → Run):
+```sql
+update auth.users
+set encrypted_password = extensions.crypt('NoweHaslo123', extensions.gen_salt('bf'))
+where email = 'babcia@kolowrot.invalid';
+```
+(zamień `NoweHaslo123` i `babcia` – login zostaw z końcówką `@kolowrot.invalid`). Potem ta osoba może zmienić hasło
+w aplikacji: *Więcej → Ustawienia → Zmień hasło*.
 
 **Zmiana kodów rodziny** (SQL Editor → New query → Run):
 ```sql

@@ -119,8 +119,8 @@ export function toast(msg, isError = false) {
 
 export function errorText(e) {
   const m = String(e?.message || e || '');
-  if (/Invalid login credentials/i.test(m)) return 'Zły e-mail lub hasło.';
-  if (/already registered|already been registered/i.test(m)) return 'Ten e-mail jest już zarejestrowany – zaloguj się.';
+  if (/Invalid login credentials/i.test(m)) return 'Zły login lub hasło.';
+  if (/already registered|already been registered/i.test(m)) return 'Ten login jest już zajęty.';
   if (/at least 6|Password should/i.test(m)) return 'Hasło musi mieć co najmniej 6 znaków.';
   if (/Email not confirmed/i.test(m)) return 'E-mail niepotwierdzony. Wyłącz potwierdzanie e-maili w Supabase (instrukcja, krok 3).';
   if (/valid email|invalid format|Unable to validate email/i.test(m)) return 'Nieprawidłowy adres e-mail.';

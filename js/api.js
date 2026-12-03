@@ -36,17 +36,21 @@ async function supabaseApi() {
     return data;
   };
   let userId = null;
+  let userEmail = '';
 
   const api = {
     demo: false,
+    email: () => userEmail,
     async session() {
       const { data } = await sb.auth.getSession();
       userId = data.session?.user?.id || null;
+      userEmail = data.session?.user?.email || '';
       return userId;
     },
     async signIn(email, password) {
       const data = ok(await sb.auth.signInWithPassword({ email, password }));
       userId = data.user.id;
+      userEmail = data.user.email || email;
     },
     async signUp(email, password) {
       const data = ok(await sb.auth.signUp({ email, password }));
@@ -54,6 +58,7 @@ async function supabaseApi() {
         throw new Error('Email not confirmed');
       }
       userId = data.user.id;
+      userEmail = data.user.email || email;
     },
     async signOut() {
       await sb.auth.signOut();
@@ -237,6 +242,7 @@ function demoApi() {
 
   return {
     demo: true,
+    email: () => `${(me()?.name || 'demo').toLowerCase()}@kolowrot.invalid`,
     async session() { return db.me; },
     async signIn() {},
     async signUp() {},

@@ -75,27 +75,68 @@ async function afterLogin() {
 // ---------------------------------------------------------------------
 // Logowanie / rejestracja / dołączenie do rodziny
 // ---------------------------------------------------------------------
+// Supabase wymaga adresu e-mail, więc login zamieniamy na techniczny adres
+// „login@kolowrot.invalid”. Domena .invalid nigdy nie istnieje – nie trafi tam żadna poczta.
+const LOGIN_DOMAIN = 'kolowrot.invalid';
+const PL = { ą: 'a', ć: 'c', ę: 'e', ł: 'l', ń: 'n', ó: 'o', ś: 's', ź: 'z', ż: 'z' };
+
+/** „Babcia Ola” → „babcia.ola”; zwraca null, gdy login jest niepoprawny. */
+export function normalizeLogin(raw) {
+  const s = String(raw || '').trim().toLowerCase()
+    .replace(/[ąćęłńóśźż]/g, (c) => PL[c])
+    .replace(/\s+/g, '.');
+  if (s.includes('@')) return s; // stary sposób – pełny adres e-mail
+  return /^[a-z0-9][a-z0-9._-]{2,29}$/.test(s) ? s : null;
+}
+function loginToEmail(login) {
+  return login.includes('@') ? login : `${login}@${LOGIN_DOMAIN}`;
+}
+export function emailToLogin(email) {
+  return String(email || '').replace(`@${LOGIN_DOMAIN}`, '');
+}
+function loginErrorText(err) {
+  const m = String(err?.message || err || '');
+  if (/Invalid login credentials/i.test(m)) return 'Zły login lub hasło.';
+  if (/already registered|already been registered|already exists/i.test(m)) return 'Ten login jest już zajęty – wybierz inny albo zaloguj się.';
+  if (/email.*invalid|invalid.*email|validate email/i.test(m)) return 'Tego loginu nie da się użyć – spróbuj innego.';
+  return errorText(err);
+}
 function showAuth(mode = 'login') {
-  const email = h('input', { type: 'email', autocomplete: 'email', inputmode: 'email', required: true, id: 'email' });
+  const login = h('input', {
+    type: 'text', autocomplete: 'username', autocapitalize: 'none', spellcheck: false,
+    required: true, id: 'login', maxLength: 30, placeholder: mode === 'register' ? 'np. babcia, tata, wujek, kuba' : '',
+  });
   const pass = h('input', { type: 'password', autocomplete: mode === 'login' ? 'current-password' : 'new-password', required: true, id: 'pass', minLength: 6 });
   const btn = h('button', { class: 'btn primary block', type: 'submit' }, mode === 'login' ? 'Zaloguj się' : 'Załóż konto');
   const form = h('form', {
     class: 'sheet-form',
     onsubmit: async (e) => {
       e.preventDefault();
+      const user = normalizeLogin(login.value);
+      if (!user) {
+        toast('Login: 3–30 znaków – litery, cyfry, kropka, myślnik lub podkreślnik.', true);
+        login.focus();
+        return;
+      }
+      if (pass.value.length < 6) {
+        toast('Hasło musi mieć co najmniej 6 znaków.', true);
+        pass.focus();
+        return;
+      }
       btn.disabled = true;
       try {
-        if (mode === 'login') await ctx.api.signIn(email.value.trim(), pass.value);
-        else await ctx.api.signUp(email.value.trim(), pass.value);
+        if (mode === 'login') await ctx.api.signIn(loginToEmail(user), pass.value);
+        else await ctx.api.signUp(loginToEmail(user), pass.value);
         await afterLogin();
       } catch (err) {
-        toast(errorText(err), true);
+        toast(loginErrorText(err), true);
       } finally {
         btn.disabled = false;
       }
     },
   },
-  h('div', { class: 'field' }, h('label', { for: 'email' }, 'E-mail'), email),
+  h('div', { class: 'field' }, h('label', { for: 'login' }, 'Login'), login,
+    mode === 'register' ? h('small', null, 'Wymyśl krótki login – będziesz go wpisywać przy logowaniu.') : null),
   h('div', { class: 'field' }, h('label', { for: 'pass' }, 'Hasło'), pass,
     mode === 'register' ? h('small', null, 'Co najmniej 6 znaków. Zapamiętaj je!') : null),
   btn);

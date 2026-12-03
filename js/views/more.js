@@ -448,6 +448,7 @@ async function settingsPage(ctx) {
   root.append(h('section', { class: 'card' },
     h('h3', null, '👤 Konto'),
     h('p', null, 'Zalogowano jako ', h('b', null, ctx.me.name), ctx.adult ? ' (dorosły)' : ' (dziecko)'),
+    h('p', { class: 'small' }, 'Twój login: ', h('b', null, String(ctx.api.email() || '').replace('@kolowrot.invalid', ''))),
     h('div', { class: 'btn-row' },
       ctx.api.demo ? null : h('button', {
         class: 'btn', onclick: () => sheet({

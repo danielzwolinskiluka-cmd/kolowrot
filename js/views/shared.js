@@ -1,5 +1,5 @@
 // Wspólne formularze: dyżury, wydarzenia, przekazanie.
-import { h, sheet, attempt, ask, toast, today, addDays, fmtLong, fmtShort, timeRange, ago, avatar } from '../ui.js';
+import { h, sheet, attempt, ask, toast, today, addDays, fmtLong, fmtShort, timeRange, ago, avatar, plural } from '../ui.js';
 
 const adultsOptions = (ctx) => ctx.people.filter((p) => p.role === 'adult').map((p) => ({ value: p.id, label: p.name }));
 
@@ -16,16 +16,24 @@ export function shiftForm(ctx, { day, shift } = {}) {
       { name: 'start_time', label: 'Od godziny', type: 'time', value: shift?.start_time?.slice(0, 5) || '' },
       { name: 'end_time', label: 'Do godziny', type: 'time', value: shift?.end_time?.slice(0, 5) || '', hint: 'Godziny możesz zostawić puste (= cały dzień).' },
       { name: 'note', label: 'Notatka', type: 'text', value: shift?.note || '', placeholder: 'np. odbiór ze szkoły o 13:30' },
-      ...(editing ? [] : [{
-        name: 'repeat', label: 'Powtarzaj co tydzień', type: 'select', value: '0',
-        options: [
-          { value: '0', label: 'Nie powtarzaj' },
-          { value: '4', label: 'Przez 4 tygodnie' },
-          { value: '8', label: 'Przez 8 tygodni' },
-          { value: '13', label: 'Przez 3 miesiące' },
-          { value: '26', label: 'Przez pół roku' },
-        ],
-      }]),
+      ...(editing ? [] : [
+        {
+          name: 'repeat', label: 'Powtarzaj co tydzień', type: 'select', value: '0',
+          options: [
+            { value: '0', label: 'Nie powtarzaj' },
+            { value: '4', label: 'Przez 4 tygodnie' },
+            { value: '8', label: 'Przez 8 tygodni' },
+            { value: '13', label: 'Przez 3 miesiące' },
+            { value: '26', label: 'Przez pół roku' },
+            { value: 'custom', label: 'Własna liczba tygodni…' },
+          ],
+        },
+        {
+          name: 'weeks', label: 'Ile tygodni (licząc z tym)', type: 'number', inputmode: 'numeric', value: '',
+          placeholder: 'np. 10', required: true, showIf: (v) => v.repeat === 'custom',
+          hint: 'Od 1 do 52. Np. 10 = ten dyżur i 9 kolejnych w ten sam dzień tygodnia.',
+        },
+      ]),
     ],
     onSubmit: async (v) => {
       const row = { day: v.day, caregiver_id: v.caregiver_id, start_time: v.start_time, end_time: v.end_time, note: v.note };
@@ -33,11 +41,17 @@ export function shiftForm(ctx, { day, shift } = {}) {
         await ctx.api.update('care_shifts', shift.id, row);
         toast('Zapisano');
       } else {
-        const n = Number(v.repeat || 0);
+        const n = v.repeat === 'custom' ? Number(v.weeks) : Number(v.repeat || 0);
+        if (v.repeat === 'custom' && !(Number.isInteger(n) && n >= 1 && n <= 52)) {
+          toast('Podaj liczbę tygodni od 1 do 52.', true);
+          return false;
+        }
         const rows = [row];
         for (let i = 1; i < n; i++) rows.push({ ...row, day: addDays(v.day, 7 * i) });
         await ctx.api.insert('care_shifts', rows);
-        toast(rows.length > 1 ? `Dodano ${rows.length} dyżurów` : 'Dodano dyżur');
+        toast(rows.length > 1
+          ? `Dodano ${plural(rows.length, 'dyżur', 'dyżury', 'dyżurów')} (do ${fmtShort(rows.at(-1).day)})`
+          : 'Dodano dyżur');
       }
       ctx.refresh();
     },

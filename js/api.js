@@ -2,7 +2,8 @@
 import { CONFIG } from '../config.js';
 import { today, addDays, weekday } from './ui.js';
 
-export const DEMO = !CONFIG.SUPABASE_URL || !CONFIG.SUPABASE_KEY;
+// Tryb pokazowy: gdy brak konfiguracji albo adres zawiera ?demo (do testów – dane tylko w tej przeglądarce)
+export const DEMO = !CONFIG.SUPABASE_URL || !CONFIG.SUPABASE_KEY || new URLSearchParams(location.search).has('demo');
 const SUPABASE_JS = 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/+esm';
 
 export async function createApi() {

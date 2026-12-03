@@ -309,6 +309,14 @@ grant execute on function public.my_role(), public.is_adult(), public.is_member(
   public.join_family(text, text), public.child_report_task(uuid, boolean),
   public.save_push_subscription(text, text, text) to authenticated;
 
+-- Zalogowani mogą korzystać z tabel aplikacji – a reguły RLS poniżej decydują,
+-- KTO widzi i zmienia KTÓRE wiersze (nowe projekty Supabase nie dają tego automatycznie)
+grant usage on schema public to authenticated;
+grant select, insert, update, delete on
+  public.care_shifts, public.tasks, public.events, public.schedule_items, public.rules,
+  public.info_items, public.shopping_items, public.messages, public.push_subscriptions, public.days_off
+  to authenticated;
+
 -- Tabele z prywatnymi kluczami – całkowicie zamknięte
 revoke all on public.family_settings, public.push_config from authenticated;
 

@@ -7,9 +7,17 @@
 import { createClient } from 'jsr:@supabase/supabase-js@2';
 
 const APP_NAME = 'Kołowrot';
+// Nowe klucze „secret” (od 2025), a gdy ich brak – stary klucz service_role
+function serverKey() {
+  try {
+    const keys = JSON.parse(Deno.env.get('SUPABASE_SECRET_KEYS') || '{}');
+    if (keys.default) return keys.default;
+  } catch { /* brak nowych kluczy */ }
+  return Deno.env.get('SUPABASE_SERVICE_ROLE_KEY');
+}
 const db = createClient(
   Deno.env.get('SUPABASE_URL'),
-  Deno.env.get('SUPABASE_SERVICE_ROLE_KEY'),
+  serverKey(),
   { auth: { persistSession: false, autoRefreshToken: false } },
 );
 

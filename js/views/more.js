@@ -142,8 +142,8 @@ async function daysOffPage(ctx) {
   // Wczytanie kalendarza MEN
   if (ctx.adult && SCHOOL_YEARS[sy]) {
     const loaded = rows.some((r) => r.kind === 'break');
-    let saved = '';
-    try { saved = localStorage.getItem('kolowrot-region') || ''; } catch { /* */ }
+    let saved = 'wielkopolskie';
+    try { saved = localStorage.getItem('kolowrot-region') || saved; } catch { /* */ }
     const region = h('select', { 'aria-label': 'Województwo' },
       h('option', { value: '' }, '— wybierz województwo —'),
       VOIVODESHIPS.map((v) => h('option', { value: v, selected: v === saved }, v)));

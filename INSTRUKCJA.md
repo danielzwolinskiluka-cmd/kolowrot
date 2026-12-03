@@ -46,6 +46,10 @@ Otwórz go na telefonie – zobaczysz tryb pokazowy.
 
 ## Krok 2. Załóż bazę danych w Supabase
 
+> ✅ **Kroki 2–5 są już zrobione** (projekt Supabase `kolowrot`, adres `https://qnloyxmdbkhmauhkxrzl.supabase.co`,
+> ferie dla Wielkopolski wpisane, powiadomienia i codzienne przypomnienia działają).
+> Zostało tylko ustawienie **kodów rodziny** – patrz „Zmiana kodów rodziny” na końcu instrukcji.
+
 1. Wejdź na **supabase.com** → **Start your project** → zaloguj się (najprościej przyciskiem *Continue with GitHub*).
 2. **New project**:
    - *Name*: `kolowrot`

@@ -19,6 +19,11 @@ Potrzebujesz dwóch darmowych kont:
 
 ## Krok 1. Wrzuć aplikację na GitHub
 
+> ✅ **Ten krok jest już zrobiony.** Aplikacja leży w repozytorium
+> **https://github.com/danielzwolinskiluka-cmd/kolowrot**, a jej adres to
+> **https://danielzwolinskiluka-cmd.github.io/kolowrot/**.
+> Poniższy opis przyda się tylko, gdyby trzeba było zrobić to od nowa.
+
 1. Wejdź na **github.com** → *Sign up* → załóż konto (zapamiętaj swoją nazwę użytkownika, np. `jankowalski`).
 2. Po zalogowaniu kliknij **+** (prawy górny róg) → **New repository**.
    - *Repository name*: `kolowrot`
@@ -88,14 +93,16 @@ z potwierdzeniem i nie mogliby się zarejestrować. Dlatego to wyłączamy:
    - **Publishable key** – zaczyna się od `sb_publishable_…`
      (jeśli go nie ma, weź klucz **anon public** z zakładki *Legacy API keys* – długi tekst zaczynający się od `eyJ`).
    - ⚠️ **Nie** kopiuj klucza *secret* ani *service_role* – ten musi zostać tajny!
-3. Otwórz Notatnikiem plik `config.js` i wklej je między apostrofy:
+3. Otwórz plik na GitHubie: **https://github.com/danielzwolinskiluka-cmd/kolowrot/edit/main/config.js**
+   (albo w repozytorium kliknij `config.js`, a potem ikonkę ołówka ✏️).
+   Wklej oba teksty między apostrofy:
    ```js
    SUPABASE_URL: 'https://abcdefghijkl.supabase.co',
    SUPABASE_KEY: 'sb_publishable_xxxxxxxxxxxxxxxx',
    ```
-   Zapisz plik (Ctrl+S).
-4. Wrzuć poprawiony plik na GitHub: w repozytorium **Add file → Upload files** → przeciągnij `config.js` →
-   **Commit changes**. Po 1–2 minutach strona się zaktualizuje.
+4. Kliknij zielony **Commit changes…**, a potem w okienku jeszcze raz **Commit changes**.
+   Po 1–2 minutach strona się zaktualizuje.
+   (Możesz też poprosić mnie o to w Claude – wpiszę i wyślę to za Ciebie.)
 5. Otwórz adres aplikacji – zamiast trybu pokazowego zobaczysz **ekran logowania**. ✅
 
 > Ten klucz „publishable” może być publiczny – tak jest zaprojektowany. Dane chronią hasła
@@ -148,11 +155,16 @@ Gotowe! 🎉
 
 ## Pierwsze kroki w aplikacji (dla dorosłych)
 
+0. **Więcej → Dni wolne od szkoły** → wybierz województwo → **Wczytaj**. Wczytają się ferie zimowe,
+   przerwy świąteczne i wakacje z kalendarza MEN 2026/2027. Święta (np. Boże Ciało) aplikacja zna sama.
+   Dni dyrektorskie i inne wolne dopisz przyciskiem **+ Dodaj dzień wolny**.
+   Zadania powtarzające się nie będą tworzone na te dni.
 1. **Więcej → Plan tygodnia** – wpiszcie lekcje i zajęcia dodatkowe (z tym, co trzeba zabrać).
    Przy dodawaniu zaznacz od razu kilka dni (np. Angielski: Wt + Cz). Przycisk **Kopiuj dzień**
    przenosi cały dzień na inne dni.
 2. **Zadania → + Dodaj → 🔁 Powtarzaj co tydzień** – dla stałych prac (np. „Angielski – ćwiczenia”).
-   Jeśli przedmiot jest w planie lekcji, dni zaznaczą się same. Zadania tworzą się do końca roku szkolnego,
+   Jeśli przedmiot jest w planie lekcji, dni zaznaczą się same. Ferie, przerwy i święta są pomijane.
+   Zadania tworzą się do końca roku szkolnego,
    a lista pokazuje tylko najbliższe 2 tygodnie. Dotknij powtórzenia, żeby zmienić lub usunąć **tylko je**
    (np. w ferie) albo **je i wszystkie następne**.
 3. **Kalendarz** → dotknij dnia → **+ Dyżur**. Dla stałego grafiku użyj *Powtarzaj co tydzień*.
@@ -182,5 +194,5 @@ update family_settings set adult_code = 'NowyKodDorosly', child_code = 'NowyKodD
 ```
 Osoby już zarejestrowane nie muszą nic robić.
 
-**Wprowadzanie poprawek w aplikacji**: podmieniasz plik na GitHubie (*Add file → Upload files*,
-przeciągasz plik o tej samej nazwie → *Commit changes*). Telefony pobiorą nową wersję przy następnym otwarciu.
+**Wprowadzanie poprawek w aplikacji**: najprościej poproś o nie Claude'a – zmieni pliki i wyśle je na GitHub.
+Ręcznie: plik na GitHubie → ołówek ✏️ → *Commit changes*. Telefony pobiorą nową wersję przy następnym otwarciu.
